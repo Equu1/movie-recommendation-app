@@ -17,6 +17,17 @@ Projekt zrealizowany jako praca licencjacka.
 - **Szybkie odpowiedzi** — embeddingi generowane są jednorazowo (offline), dzięki czemu rekomendacje liczone są w czasie rzeczywistym bez opóźnień
 
 ## Zrzuty ekranu
+### Strona główna
+<img width="2560" height="1278" alt="Image" src="https://github.com/user-attachments/assets/7c1ed572-6635-4d94-86c4-868f7d6dfbdf" />
+
+### Wyszukiwarka
+<img width="2560" height="1278" alt="Image" src="https://github.com/user-attachments/assets/75f6fcbb-11c7-4724-8fe6-198dba462367" />
+
+### Strona szczegółów filmu
+<img width="2557" height="1240" alt="Image" src="https://github.com/user-attachments/assets/fc0fbf11-a670-4681-8958-3fae5851c12f" />
+
+### Sekcja z rekomendacjami
+<img width="2559" height="1278" alt="Image" src="https://github.com/user-attachments/assets/c67afebf-0cf7-4c1f-8ba4-987b672fb1e0" />
 
 ## Stos technologiczny
 
@@ -47,8 +58,8 @@ System podzielony jest na dwie niezależne warstwy:
 
 ```bash
 # 1. Sklonuj repozytorium
-git clone <adres-twojego-repo>
-cd <nazwa-repo>
+git clone https://github.com/Equu1/movie-recommendation-app
+cd movie-recommendation-app
 
 # 2. Utwórz i aktywuj wirtualne środowisko
 python -m venv venv

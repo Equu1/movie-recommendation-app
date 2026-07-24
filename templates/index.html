@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movieverse</title>
+    <link rel="icon" href="/static/logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>MOVIEVERSE</h1>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Enter title..." autocomplete="off">
+            <div id="searchResults" class="dropdown-content hidden"></div>
+        </div>
+
+        <h2>Recommended movies</h2>
+        
+        <div class="results-grid">
+            {% for movie in movies %}
+            <a href="/movie/{{ movie.id }}" class="movie-card-link">
+                <div class="movie-card">
+                    {% if movie.poster_path %}
+                    <img src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}" alt="{{ movie.title }}">
+                    {% else %}
+                    <img src="https://via.placeholder.com/200x300" alt="Brak">
+                    {% endif %}
+                    <div class="card-title">{{ movie.title }}</div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('searchInput');
+        const results = document.getElementById('searchResults');
+
+        const toggleDropdown = (show) => {
+            if (show) {
+                results.classList.remove('hidden');
+                input.classList.add('input-active');
+            } else {
+                results.classList.add('hidden');
+                input.classList.remove('input-active');
+            }
+        };
+
+        input.addEventListener('input', async () => {
+            const query = input.value;
+            if (query.length < 2) {
+                toggleDropdown(false);
+                return;
+            }
+
+            const response = await fetch(`/api/search?q=${query}`);
+            const movies = await response.json();
+
+            results.innerHTML = '';
+            if (movies.length > 0) {
+                movies.forEach(movie => {
+                    const div = document.createElement('div');
+                    div.className = 'dropdown-item';
+                    div.innerText = movie.title;
+                    div.onclick = () => window.location.href = `/movie/${movie.id}`;
+                    results.appendChild(div);
+                });
+                toggleDropdown(true);
+            } else {
+                toggleDropdown(false);
+            }
+        });
+        
+        document.addEventListener('click', (e) => {
+            if (!input.contains(e.target) && !results.contains(e.target)) {
+                toggleDropdown(false);
+            }
+        });
+    </script>
+</body>
+</html>

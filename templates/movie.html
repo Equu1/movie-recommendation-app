@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ movie.title }} - Movieverse</title>
+    <link rel="icon" href="/static/logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    
+    <div class="container">
+        <a href="/" class="back-btn">Back to the main page</a>
+
+        <div class="movie-detail">
+            <div class="poster-large">
+                {% if movie.poster_path %}
+                <img src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}">
+                {% endif %}
+            </div>
+            <div class="info">
+                <h1>{{ movie.title }} <span class="year">({{ movie.release_date[:4] }})</span></h1>
+                <p><strong>Director:</strong> {{ movie.director }}</p>
+                <p><strong>Geners:</strong> {{ movie.genres }}</p>
+                <p><strong>Actors:</strong> {{ movie.actors }}</p>
+                <p class="overview">{{ movie.overview }}</p>
+            </div>
+        </div>
+        <h2>Movies with a simmilar plot</h2>
+        <div class="results-grid">
+            {% for rec in recs %}
+            <a href="/movie/{{ rec.id }}" class="movie-card-link">
+                <div class="movie-card">
+                    {% if rec.poster_path %}
+                    <img src="https://image.tmdb.org/t/p/w500{{ rec.poster_path }}">
+                    {% endif %}
+                    <div class="card-content">
+                        <h3>{{ rec.title }}</h3>
+                        <div class="similarity-score tooltip">
+                            Similarity: {{ rec.similarity }}%
+                            <span class="tooltiptext">{{ rec.explanation | safe }}</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>

@@ -6,7 +6,7 @@ Projekt zrealizowany jako praca licencjacka.
 
 ![Python](https://img.shields.io/badge/Python-3.19%2B-blue)
 ![Flask](https://img.shields.io/badge/Flask-3.1-black)
-![License](https://img.shields.io/badge/License-TBD-lightgrey)
+![License](https://img.shields.io/badge/License-Apache%202.0-green)
 
 ## Funkcjonalności
 
